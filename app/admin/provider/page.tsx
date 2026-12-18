@@ -100,58 +100,64 @@ export default function ProviderToolsPage() {
     rose: "bg-rose-50 text-rose-700 ring-rose-100", slate: "bg-slate-100 text-slate-700 ring-slate-200",
   };
 
-  return <main className="min-h-screen bg-slate-50 px-4 py-8 sm:px-6 lg:px-8">
-    <div className="mx-auto max-w-6xl">
-      <header className="mb-8 flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-7">
+  return <main className="relative min-h-screen overflow-hidden bg-[#07111f] px-4 py-8 text-slate-100 sm:px-6 lg:px-8">
+    <div className="pointer-events-none absolute inset-0 opacity-30" style={{backgroundImage:"linear-gradient(rgba(56,189,248,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(56,189,248,.08) 1px,transparent 1px)",backgroundSize:"36px 36px"}} />
+    <div className="pointer-events-none absolute -top-40 left-1/3 h-96 w-96 rounded-full bg-cyan-500/10 blur-3xl" />
+    <div className="relative mx-auto max-w-6xl">
+      <header className="mb-8 flex flex-col gap-5 rounded-3xl border border-cyan-300/15 bg-slate-900/80 p-6 shadow-[0_20px_80px_rgba(0,0,0,.3)] backdrop-blur-xl sm:flex-row sm:items-center sm:justify-between sm:p-8">
         <div>
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-blue-700"><span className="h-2 w-2 rounded-full bg-emerald-500" /> ULASANTOKO V1</div>
-          <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Provider Dashboard</h1>
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">Pusat pengelolaan kartu, QR, dan NFC. Pilih alat yang ingin digunakan atau cari kartu berdasarkan kode.</p>
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[.24em] text-cyan-300"><span className="h-2 w-2 rounded-full bg-cyan-300 shadow-[0_0_12px_#67e8f9]" /> ULASANTOKO V1 · CONTROL CENTER</div>
+          <h1 className="mt-3 text-3xl font-black tracking-tight text-white sm:text-4xl">Provider <span className="text-cyan-300">Console</span></h1>
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-400">Pusat kendali kartu, QR, dan NFC. Semua alat operasional Provider lama tetap tersedia dalam satu dashboard.</p>
         </div>
-        {authenticated && <button type="button" onClick={logout} className="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">Keluar Provider</button>}
+        {authenticated && <div className="flex items-center gap-3"><span className="rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-2 text-xs font-semibold text-emerald-300">● Sesi aktif</span><button type="button" onClick={logout} className="rounded-xl border border-slate-700 bg-slate-800 px-4 py-2.5 text-sm font-semibold text-slate-200 transition hover:border-rose-400/50 hover:text-rose-200">Keluar</button></div>}
       </header>
 
-      {checking ? <div className="rounded-2xl border border-slate-200 bg-white p-8 text-sm text-slate-600 shadow-sm">Memeriksa sesi Provider...</div> : !authenticated ?
-        <section className="mx-auto max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-          <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-xl font-bold text-blue-700">↗</div>
-          <h2 className="text-xl font-bold text-slate-900">Masuk ke Provider</h2>
-          <p className="mt-1 text-sm text-slate-500">Gunakan Admin Key untuk mengakses alat pengelolaan kartu V1.</p>
+      {checking ? <div className="rounded-2xl border border-slate-700 bg-slate-900 p-8 text-sm text-slate-300">Memeriksa sesi Provider...</div> : !authenticated ?
+        <section className="mx-auto max-w-md rounded-3xl border border-cyan-300/20 bg-slate-900/90 p-7 shadow-2xl backdrop-blur-xl sm:p-9">
+          <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl border border-cyan-300/20 bg-cyan-300/10 text-2xl text-cyan-200">⌁</div>
+          <p className="text-xs font-bold uppercase tracking-[.2em] text-cyan-300">Secure Provider Access</p>
+          <h2 className="mt-2 text-2xl font-bold text-white">Masuk ke Provider</h2>
+          <p className="mt-2 text-sm leading-6 text-slate-400">Gunakan Admin Key untuk mengakses alat pengelolaan kartu V1.</p>
           <form onSubmit={login} className="mt-6 space-y-3">
-            <label className="block text-sm font-semibold text-slate-700">Admin Key Provider</label>
-            <input required type="password" value={adminKey} onChange={e => setAdminKey(e.target.value)} className="w-full rounded-xl border border-slate-300 bg-white p-3.5 text-slate-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100" autoComplete="off" />
-            <button disabled={busy} className="w-full rounded-xl bg-slate-900 p-3.5 font-semibold text-white transition hover:bg-slate-700 disabled:opacity-50">{busy ? "Memproses..." : "Masuk Provider"}</button>
+            <label className="block text-sm font-semibold text-slate-300">Admin Key Provider</label>
+            <input required type="password" value={adminKey} onChange={e => setAdminKey(e.target.value)} className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3.5 text-white outline-none transition placeholder:text-slate-600 focus:border-cyan-400 focus:ring-4 focus:ring-cyan-400/10" autoComplete="off" />
+            <button disabled={busy} className="w-full rounded-xl bg-cyan-400 p-3.5 font-bold text-slate-950 shadow-lg shadow-cyan-950/40 transition hover:bg-cyan-300 disabled:opacity-50">{busy ? "Memproses..." : "Masuk Provider →"}</button>
           </form>
         </section> :
         <div className="space-y-7">
           <section>
-            <div className="mb-3 flex items-end justify-between gap-3"><div><h2 className="text-lg font-bold text-slate-900">Alat Provider</h2><p className="mt-1 text-sm text-slate-500">Akses cepat ke seluruh fitur operasional.</p></div><span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">Sesi aktif</span></div>
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {modules.map(item => <a key={item.href} href={item.href} className="group flex min-h-32 items-start gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-md focus:outline-none focus:ring-4 focus:ring-blue-100">
-                <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-xl font-bold ring-1 ${tones[item.tone]}`}>{item.icon}</span>
-                <span className="min-w-0"><span className="block font-semibold text-slate-900 group-hover:text-blue-700">{item.title}</span><span className="mt-1 block text-sm leading-5 text-slate-500">{item.description}</span><span className="mt-3 inline-block text-xs font-semibold text-blue-700">Buka fitur →</span></span>
+            <div className="mb-4"><p className="text-xs font-bold uppercase tracking-[.2em] text-cyan-300">Workspace</p><h2 className="mt-1 text-xl font-bold text-white">Alat Operasional</h2><p className="mt-1 text-sm text-slate-400">Pilih modul untuk melanjutkan pekerjaan.</p></div>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {modules.map((item,i) => <a key={item.href} href={item.href} className="group relative overflow-hidden rounded-2xl border border-slate-700/80 bg-slate-900/85 p-5 shadow-lg shadow-black/10 transition duration-200 hover:-translate-y-1 hover:border-cyan-300/50 hover:bg-slate-800 focus:outline-none focus:ring-4 focus:ring-cyan-400/15">
+                <div className="absolute right-0 top-0 h-24 w-24 rounded-full bg-cyan-400/5 blur-2xl transition group-hover:bg-cyan-300/15" />
+                <div className="relative flex items-start justify-between"><span className="flex h-12 w-12 items-center justify-center rounded-xl border border-cyan-300/20 bg-cyan-300/10 text-2xl font-bold text-cyan-200">{item.icon}</span><span className="text-xs font-mono text-slate-600">0{i+1}</span></div>
+                <h3 className="relative mt-5 font-bold text-white transition group-hover:text-cyan-200">{item.title}</h3>
+                <p className="relative mt-1 min-h-10 text-sm leading-5 text-slate-400">{item.description}</p>
+                <div className="relative mt-4 flex items-center justify-between border-t border-slate-800 pt-3 text-xs font-semibold text-cyan-300"><span>Buka modul</span><span className="transition group-hover:translate-x-1">↗</span></div>
               </a>)}
             </div>
           </section>
-          <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
-            <div className="mb-4"><h2 className="text-lg font-bold text-slate-900">Cari Kartu</h2><p className="mt-1 text-sm text-slate-500">Masukkan kode kartu untuk melihat status, mengunduh QR, atau menulis NFC.</p></div>
+          <section className="rounded-3xl border border-cyan-300/15 bg-slate-900/90 p-5 shadow-xl sm:p-7">
+            <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between"><div><p className="text-xs font-bold uppercase tracking-[.2em] text-cyan-300">Card lookup</p><h2 className="mt-1 text-xl font-bold text-white">Cari Kartu</h2><p className="mt-1 text-sm text-slate-400">Masukkan kode kartu untuk melihat status dan mengelola QR/NFC.</p></div><span className="w-fit rounded-full border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs text-slate-400">V1 · Card tools</span></div>
             <form onSubmit={findCard} className="flex flex-col gap-3 sm:flex-row">
-              <input required value={code} onChange={e => setCode(e.target.value.toUpperCase())} placeholder="Contoh: ULAS-00204" className="min-w-0 flex-1 rounded-xl border border-slate-300 p-3.5 text-sm text-slate-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100" />
-              <button disabled={busy} className="rounded-xl bg-blue-700 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-blue-800 disabled:opacity-50">{busy ? "Mencari..." : "Cari Kartu"}</button>
+              <input required value={code} onChange={e => setCode(e.target.value.toUpperCase())} placeholder="Contoh: ULAS-00204" className="min-w-0 flex-1 rounded-xl border border-slate-700 bg-slate-950 px-4 py-3.5 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-cyan-400 focus:ring-4 focus:ring-cyan-400/10" />
+              <button disabled={busy} className="rounded-xl bg-cyan-400 px-7 py-3.5 text-sm font-bold text-slate-950 transition hover:bg-cyan-300 disabled:opacity-50">{busy ? "Mencari..." : "Cari Kartu →"}</button>
             </form>
-            {card && <div className="mt-5 rounded-xl border border-blue-200 bg-blue-50/70 p-4 sm:p-5">
-              <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between"><div><p className="text-xs font-semibold uppercase tracking-wide text-blue-700">Hasil pencarian</p><p className="mt-1 text-lg font-bold text-slate-900">{card.card_code}</p><p className="text-sm text-slate-600">{card.business_name || "Belum diaktivasi"}</p></div><span className="w-fit rounded-full bg-white px-3 py-1 text-xs font-semibold text-slate-700 ring-1 ring-slate-200">{card.status}</span></div>
-              <p className="mt-3 break-all rounded-lg bg-white/80 p-3 text-xs text-slate-600">{urlFor(card.card_code)}</p>
+            {card && <div className="mt-5 rounded-2xl border border-cyan-300/20 bg-slate-950/80 p-5">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"><div><p className="text-xs font-semibold uppercase tracking-[.16em] text-cyan-300">Hasil pencarian</p><p className="mt-1 text-xl font-bold text-white">{card.card_code}</p><p className="text-sm text-slate-400">{card.business_name || "Belum diaktivasi"}</p></div><span className="w-fit rounded-full border border-cyan-300/20 bg-cyan-300/10 px-3 py-1.5 text-xs font-semibold text-cyan-200">{card.status}</span></div>
+              <p className="mt-4 break-all rounded-xl border border-slate-800 bg-slate-900 p-3 text-xs text-slate-300">{urlFor(card.card_code)}</p>
               <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
-                <button onClick={downloadQr} className="rounded-xl bg-slate-900 p-3 text-sm font-semibold text-white transition hover:bg-slate-700">Download Ulang QR</button>
-                <button onClick={writeNfc} disabled={busy} className="rounded-xl bg-blue-700 p-3 text-sm font-semibold text-white transition hover:bg-blue-800 disabled:opacity-50">Rewrite NFC</button>
-                <button onClick={copyUrl} className="rounded-xl border border-slate-300 bg-white p-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">Salin URL NFC</button>
+                <button onClick={downloadQr} className="rounded-xl border border-slate-700 bg-slate-800 p-3 text-sm font-semibold text-white transition hover:border-cyan-300/40 hover:bg-slate-700">Download Ulang QR</button>
+                <button onClick={writeNfc} disabled={busy} className="rounded-xl bg-cyan-400 p-3 text-sm font-bold text-slate-950 transition hover:bg-cyan-300 disabled:opacity-50">Rewrite NFC</button>
+                <button onClick={copyUrl} className="rounded-xl border border-slate-700 bg-slate-800 p-3 text-sm font-semibold text-slate-200 transition hover:border-cyan-300/40 hover:bg-slate-700">Salin URL NFC</button>
               </div>
               <p className="mt-3 text-xs leading-5 text-slate-500">Rewrite NFC menimpa record tag writable, bukan mengubah tujuan kartu di database. Tag terkunci tidak bisa ditulis ulang.</p>
             </div>}
           </section>
         </div>}
-      {message && <p role="status" className="mt-5 rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-700 shadow-sm">{message}</p>}
-      <footer className="mt-8 text-center text-xs text-slate-400">UlasanToko Provider · V1</footer>
+      {message && <p role="status" className="mt-5 rounded-xl border border-cyan-300/15 bg-slate-900 p-4 text-sm text-slate-200">{message}</p>}
+      <footer className="mt-8 text-center text-xs tracking-wide text-slate-600">ULASANTOKO PROVIDER · LEGACY V1 CONTROL CENTER</footer>
     </div>
   </main>;
 }
