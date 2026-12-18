@@ -30,7 +30,7 @@ export async function POST(req: NextRequest) {
     const body = await req.json();
     code = typeof body.card_code === "string" ? body.card_code.trim().toUpperCase() : "";
     confirmation = typeof body.confirm_card_code === "string" ? body.confirm_card_code.trim().toUpperCase() : "";
-    if (!/^ULAS-\\d{4,}$/.test(code) || confirmation !== code) {
+    if (!/^ULAS-\d{4,}$/.test(code) || confirmation !== code) {
       return NextResponse.json({ message: "Ketik ulang kode kartu yang sama untuk mengonfirmasi reset." }, { status: 400, headers });
     }
   } catch {
