@@ -104,6 +104,7 @@ export default function ProviderToolsPage() {
             <a className="text-sm text-blue-700 underline" href="/admin/provider/bulk-designer">Bulk Designer</a>
             <a className="text-sm font-semibold text-blue-700 underline" href="/admin/provider/nfc-writer">Tulis NFC</a>
             <a className="text-sm font-semibold text-blue-700 underline" href="/admin/provider/reissue-pin">PIN Aktivasi Baru</a>
+            <a className="text-sm font-semibold text-red-700 underline" href="/admin/provider/reset-card">Reset Aktivasi Kartu</a>
             <a className="text-sm text-blue-700 underline" href="/admin/provider/diagnostics">Status Sistem V1</a>
             <button type="button" className="text-sm underline" onClick={logout}>Keluar</button>
           </div>
