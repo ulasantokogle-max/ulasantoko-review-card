@@ -84,7 +84,13 @@ export default function ActivationForm() {
         <span className="flex items-center gap-2 text-sm font-bold text-slate-900 sm:text-base"><span className="flex h-8 w-8 items-center justify-center rounded-xl bg-blue-50 text-blue-700">▰</span> PIN Aktivasi <span className="text-rose-500">*</span></span>
         <div className="relative mt-2.5">
           <input required type={showPin ? "text" : "password"} inputMode="numeric" pattern="[0-9]{6}" value={activationPin} onChange={e => setActivationPin(e.target.value.replace(/\D/g, "").slice(0, 6))} placeholder="• • • • • •" maxLength={6} autoComplete="off" className={inputClass + " pr-28 tracking-[0.3em]"}/>
-          <button type="button" onClick={() => setShowPin(!showPin)} className="absolute right-3 top-1/2 -translate-y-1/2 rounded-xl px-2 py-1 text-xs font-bold text-blue-700 hover:bg-blue-50">{showPin ? "Sembunyikan" : "Lihat PIN"}</button>
+          <button type="button" aria-label={showPin ? "Sembunyikan PIN" : "Lihat PIN"} title={showPin ? "Sembunyikan PIN" : "Lihat PIN"} onClick={() => setShowPin(!showPin)} className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-2 text-slate-500 transition hover:bg-blue-50 hover:text-blue-700" >
+            {showPin ? (
+              <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c5 0 8.5 4.5 9 7-.2 1-1 2.2-2.1 3.3"/><path d="M6.2 6.2C3.9 7.7 2.3 10 2 12c.5 2.5 4 7 10 7 1.5 0 2.8-.3 4-.8"/></svg>
+            ) : (
+              <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+            )}
+          </button>
         </div>
         <p className={helperClass}>Masukkan PIN 6 digit dari Provider. Jangan bagikan PIN kepada orang lain.</p>
       </label>
